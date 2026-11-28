@@ -11,12 +11,12 @@ react-dom                            19.3.1             n/a                     
 @mui/icons-material                  6.5.0              MUI Team                                                       MIT            git+https://github.com/mui/material-ui.git
 @mui/material                        6.5.0              MUI Team                                                       MIT            git+https://github.com/mui/material-ui.git
 @mui/x-date-pickers                  7.29.4             MUI Team                                                       MIT            git+https://github.com/mui/mui-x.git
-@openapitools/openapi-generator-cli  2.42.2             OpenAPI Tools team@openapitools.org https://openapitools.org/  Apache-2.0     git+https://github.com/OpenAPITools/openapi-generator-cli.git
-@tanstack/eslint-plugin-query        5.107.2            Eliya Cohen                                                    MIT            git+https://github.com/TanStack/query.git
-@tanstack/react-query                5.107.2            tannerlinsley                                                  MIT            git+https://github.com/TanStack/query.git
-@tanstack/react-query-devtools       5.107.2            tannerlinsley                                                  MIT            git+https://github.com/TanStack/query.git
+@openapitools/openapi-generator-cli  2.43.0             OpenAPI Tools team@openapitools.org https://openapitools.org/  Apache-2.0     git+https://github.com/OpenAPITools/openapi-generator-cli.git
+@tanstack/eslint-plugin-query        5.108.4            Eliya Cohen                                                    MIT            git+https://github.com/TanStack/query.git
+@tanstack/react-query                5.108.4            tannerlinsley                                                  MIT            git+https://github.com/TanStack/query.git
+@tanstack/react-query-devtools       5.108.4            tannerlinsley                                                  MIT            git+https://github.com/TanStack/query.git
 @tanstack/react-router               1.170.46           Tanner Linsley                                                 MIT            git+https://github.com/TanStack/router.git
-@tanstack/react-router-devtools      1.167.3            Tanner Linsley                                                 MIT            git+https://github.com/TanStack/router.git
+@tanstack/react-router-devtools      1.167.4            Tanner Linsley                                                 MIT            git+https://github.com/TanStack/router.git
 @tanstack/router-plugin              1.169.0            Tanner Linsley                                                 MIT            git+https://github.com/TanStack/router.git
 @types/lodash                        4.17.27            n/a                                                            MIT            https://github.com/DefinitelyTyped/DefinitelyTyped.git
 @types/pg                            8.23.1             n/a                                                            MIT            https://github.com/DefinitelyTyped/DefinitelyTyped.git

@@ -1,6 +1,6 @@
 services:
     db:
-        image: postgres:17-alpine
+        image: postgres:19-alpine
         ports:
             - 5432:5432
         restart: always
@@ -17,10 +17,10 @@ services:
             - 'host.docker.internal:host-gateway'
         volumes:
             - ./init/init.sql:/docker-entrypoint-initdb.d/init.sql
-            - postgres_data:/var/lib/postgresql/data
+            - postgres_data:/var/lib/postgresql
 
     traefik:
-        image: traefik:v3.6
+        image: traefik:v3.8
         command:
             - '--api.insecure=true'
             - '--providers.docker=true'
@@ -40,7 +40,7 @@ services:
             - /var/run/docker.sock:/var/run/docker.sock:ro
 
     keycloak:
-        image: quay.io/keycloak/keycloak:26.4
+        image: keycloak/keycloak:26.6
         environment:
             KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
             KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin123'
@@ -115,12 +115,9 @@ services:
         build:
             context: .
             dockerfile: Dockerfile
-        environment:
-            API_BASE_PATH: '/api/car-repair-register'
-            KEYCLOAK_REALM: 'evidence'
-            KEYCLOAK_CLIENT: 'evidence-public'
-            KEYCLOAK_URL: 'http://localhost/auth'
-            MAX_ATTACHMENT_SIZE: 67108864
+        configs:
+          - source: environment_js
+            target: /usr/share/nginx/html/environment.js
         depends_on:
             backend:
                 condition: service_started
@@ -139,3 +136,14 @@ services:
 volumes:
     postgres_data:
     backend_data:
+
+configs:
+    environment_js:
+        content: |
+            window.ENV = {
+                API_BASE_PATH: '${VITE_API_BASE_PATH}',
+                KEYCLOAK_REALM: '${VITE_KEYCLOAK_REALM}',
+                KEYCLOAK_CLIENT: '${VITE_KEYCLOAK_CLIENT}',
+                KEYCLOAK_URL: '${VITE_KEYCLOAK_URL}',
+                MAX_ATTACHMENT_SIZE: ${VITE_MAX_ATTACHMENT_SIZE},
+            }

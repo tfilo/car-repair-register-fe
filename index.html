@@ -42,6 +42,9 @@
             href="/manifest.json"
         />
         <title>Evidencia</title>
+        <% if (__IS_BUILD__ === true) { %>
+        <script src="/environment.js"></script>
+        <% } else { %>
         <script>
             window.ENV = (() => {
                 const toNumber = (text) => {
@@ -56,15 +59,7 @@
                     }
                     return text.trim();
                 };
-                // <% if (process.env.NODE_ENV === 'production') { %>
-                return {
-                    API_BASE_PATH: toString('${API_BASE_PATH}'),
-                    KEYCLOAK_REALM: toString('${KEYCLOAK_REALM}'),
-                    KEYCLOAK_CLIENT: toString('${KEYCLOAK_CLIENT}'),
-                    KEYCLOAK_URL: toString('${KEYCLOAK_URL}'),
-                    MAX_ATTACHMENT_SIZE: toString('${MAX_ATTACHMENT_SIZE}')
-                };
-                // <% } else { %>
+
                 return {
                     API_BASE_PATH: toString('%VITE_API_BASE_PATH%'),
                     KEYCLOAK_REALM: toString('%VITE_KEYCLOAK_REALM%'),
@@ -72,9 +67,9 @@
                     KEYCLOAK_URL: toString('%VITE_KEYCLOAK_URL%'),
                     MAX_ATTACHMENT_SIZE: toString('%VITE_MAX_ATTACHMENT_SIZE%')
                 };
-                // <% } %>
             })();
         </script>
+        <% } %>
     </head>
     <body>
         <div id="root"></div>
